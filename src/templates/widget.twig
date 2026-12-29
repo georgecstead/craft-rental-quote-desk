@@ -1,0 +1,93 @@
+<section class="rqd-widget" data-rqd-root
+         data-rqd-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+    <p class="rqd-honest">This form sends a quote enquiry only — no payment is taken here
+        and nothing is reserved yet. {{ config.businessName }} confirms availability
+        and the refundable deposit.</p>
+
+    <form class="rqd-form" data-rqd-form novalidate>
+        <fieldset class="rqd-fulfilment" style="border:0;padding:0;margin:0">
+            <legend>What would you like to hire?</legend>
+            <div class="rqd-items">
+                {% for item in config.items %}
+                    <div class="rqd-item">
+                        <div class="rqd-item-info">
+                            <p class="rqd-item-name">{{ item.name }}</p>
+                            <p class="rqd-item-meta">
+                                {%- if item.category|default('') %}{{ item.category }} · {% endif -%}
+                                {{ config.currencySymbol }}{{ item.dailyRate|number_format(2) }}/day
+                                {%- if item.weeklyRate|default(null) is not null %},
+                                    {{ config.currencySymbol }}{{ item.weeklyRate|number_format(2) }}/week{% endif %}
+                                {%- if item.depositPerUnit|default(0) > 0 %} ·
+                                    {{ config.currencySymbol }}{{ item.depositPerUnit|number_format(2) }} refundable deposit{% endif %}
+                            </p>
+                            {% if item.description|default('') %}
+                                <p class="rqd-item-meta">{{ item.description }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="rqd-stepper">
+                            <button type="button" data-rqd-step="-1" data-rqd-target="{{ item.id }}"
+                                    aria-label="Remove one {{ item.name }}">−</button>
+                            <label class="rqd-qty-label" for="{{ idPrefix }}-qty-{{ item.id }}">
+                                <span>Qty</span>
+                                <input id="{{ idPrefix }}-qty-{{ item.id }}" type="number"
+                                       min="0" max="{{ item.stock }}" step="1" value="0"
+                                       inputmode="numeric" data-rqd-qty="{{ item.id }}"
+                                       aria-label="Quantity of {{ item.name }} (max {{ item.stock }})">
+                            </label>
+                            <button type="button" data-rqd-step="1" data-rqd-target="{{ item.id }}"
+                                    aria-label="Add one {{ item.name }}">+</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <label for="{{ idPrefix }}-start">Hire start date</label>
+        <input id="{{ idPrefix }}-start" name="startDate" type="date"
+               value="{{ now|date_modify('+' ~ config.leadTimeDays ~ ' days')|date('Y-m-d') }}">
+
+        <label for="{{ idPrefix }}-days">Hire length (days, {{ config.minDays }}–{{ config.maxDays }})</label>
+        <input id="{{ idPrefix }}-days" name="days" type="number"
+               min="{{ config.minDays }}" max="{{ config.maxDays }}" step="1" value="1"
+               inputmode="numeric">
+
+        <fieldset class="rqd-fulfilment">
+            <legend>Collection or delivery?</legend>
+            <label>
+                <input type="radio" name="fulfilment" value="collect" checked>
+                Collect from us
+            </label>
+            {% if config.deliveryEnabled %}
+                <label>
+                    <input type="radio" name="fulfilment" value="delivery">
+                    Delivery
+                    {%- if config.deliveryFee > 0 %} ({{ config.currencySymbol }}{{ config.deliveryFee|number_format(2) }}
+                        {%- if config.freeDeliveryThreshold > 0 %}, free on hire of
+                            {{ config.currencySymbol }}{{ config.freeDeliveryThreshold|number_format(2) }} or more{% endif %}){% endif %}
+                </label>
+            {% endif %}
+        </fieldset>
+
+        <label for="{{ idPrefix }}-name">Your name (optional)</label>
+        <input id="{{ idPrefix }}-name" name="customerName" type="text" maxlength="80" autocomplete="name">
+
+        <p class="rqd-errors" data-rqd-errors aria-live="polite"></p>
+        <p class="rqd-summary" data-rqd-summary aria-live="polite"></p>
+
+        <div class="rqd-actions">
+            {% if config.whatsappNumber %}
+                <a class="rqd-button" data-rqd-whatsapp target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+            {% endif %}
+            {% if config.contactEmail %}
+                <a class="rqd-button" data-rqd-email>Send enquiry by email</a>
+            {% endif %}
+            <button type="button" class="rqd-button" data-rqd-print>Print quote</button>
+        </div>
+    </form>
+
+    {% if config.termsText %}
+        <p class="rqd-terms">{{ config.termsText }}</p>
+    {% endif %}
+</section>
