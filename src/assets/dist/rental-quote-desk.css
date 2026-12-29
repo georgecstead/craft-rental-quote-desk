@@ -1,0 +1,100 @@
+/* Rental Quote Desk widget — no external requests, inherits site fonts. */
+.rqd-widget {
+  --rqd-ink: #1e3a5f;
+  --rqd-accent: #0284c7;
+  --rqd-gold: #f59e0b;
+  --rqd-paper: #f0f9ff;
+  max-width: 44rem;
+  margin: 0 auto;
+  color: inherit;
+}
+.rqd-widget .rqd-honest {
+  border-left: 4px solid var(--rqd-gold);
+  padding: 0.5rem 0.75rem;
+  background: rgba(245, 158, 11, 0.08);
+}
+.rqd-form { display: grid; gap: 0.35rem; margin: 1rem 0; }
+.rqd-form > label,
+.rqd-form legend { font-weight: 600; margin-top: 0.6rem; }
+.rqd-form input[type="date"],
+.rqd-form input[type="number"],
+.rqd-form input[type="text"] {
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+  color: #111827;
+}
+.rqd-form > input { width: 100%; }
+.rqd-form input:focus {
+  outline: 2px solid var(--rqd-accent);
+  outline-offset: 1px;
+}
+.rqd-items { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+.rqd-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background: var(--rqd-paper);
+  color: var(--rqd-ink);
+}
+.rqd-item-info { flex: 1 1 14rem; }
+.rqd-item-name { font-weight: 700; margin: 0; }
+.rqd-item-meta { margin: 0.15rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.rqd-stepper { display: flex; align-items: center; gap: 0.35rem; }
+.rqd-stepper button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--rqd-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rqd-stepper input { width: 4.2rem; text-align: center; }
+.rqd-fulfilment { border: 0; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.3rem; }
+.rqd-fulfilment label { font-weight: 400; }
+.rqd-errors { color: #b91c1c; white-space: pre-line; margin: 0.5rem 0 0; }
+.rqd-summary {
+  white-space: pre-line;
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed var(--rqd-accent);
+  border-radius: 0.75rem;
+  background: var(--rqd-paper);
+  color: var(--rqd-ink);
+}
+.rqd-summary:empty { display: none; }
+.rqd-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+.rqd-button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rqd-ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rqd-button:hover { background: var(--rqd-accent); }
+.rqd-button.rqd-disabled,
+.rqd-button:disabled { opacity: 0.45; pointer-events: none; }
+.rqd-terms { font-size: 0.9rem; opacity: 0.85; }
+
+@media print {
+  .rqd-widget .rqd-actions,
+  .rqd-widget .rqd-honest { display: none !important; }
+  .rqd-summary { border-style: solid; }
+}
